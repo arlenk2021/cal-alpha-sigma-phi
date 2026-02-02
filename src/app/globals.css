@@ -1,26 +1,179 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Alpha Sigma Phi Brand Colors */
+  --color-primary: #E31837;
+  --color-primary-dark: #C41230;
+  --color-primary-hover: #B8102A;
+  --color-gold: #C4A23D;
+  
+  /* Cal Berkeley Colors */
+  --color-cal-blue: #003262;
+  --color-cal-gold: #FDB515;
+  --color-berkeley-navy: #0D2140;
+  --color-berkeley-light: #3B7EA1;
+  
+  /* Combined Identity */
+  --color-hero-gradient-start: #003262;
+  --color-hero-gradient-end: #0D2140;
+  --color-accent: #FDB515;
+  
+  /* Neutrals */
+  --color-white: #FFFFFF;
+  --color-off-white: #FAFAFA;
+  --color-charcoal: #1C1C1C;
+  --color-charcoal-dark: #0F0F0F;
+  --color-light-gray: #F5F5F5;
+  --color-medium-gray: #E8E8E8;
+  --color-text: #1C1C1C;
+  --color-text-muted: #666666;
+  --color-text-light: #999999;
+  --color-navy: #1A2B4A;
+  
+  /* Spacing */
+  --sidebar-width: 280px;
+  --header-height: 70px;
+  
+  /* Typography */
+  --font-display: 'Playfair Display', serif;
+  --font-heading: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-text);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Typography Base */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+h1 { font-size: 3rem; letter-spacing: 4px; }
+h2 { font-size: 2.25rem; letter-spacing: 3px; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.25rem; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Utility Classes */
+.text-primary { color: var(--color-primary); }
+.bg-primary { background-color: var(--color-primary); }
+.text-charcoal { color: var(--color-charcoal); }
+.bg-charcoal { background-color: var(--color-charcoal); }
+.text-cal-blue { color: var(--color-cal-blue); }
+.bg-cal-blue { background-color: var(--color-cal-blue); }
+.text-cal-gold { color: var(--color-cal-gold); }
+.bg-cal-gold { background-color: var(--color-cal-gold); }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-light-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cal-blue);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-berkeley-navy);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-cal-gold);
+  color: var(--color-cal-blue);
+}
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(253, 181, 21, 0.5); }
+  50% { box-shadow: 0 0 40px rgba(253, 181, 21, 0.8); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }

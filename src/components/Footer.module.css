@@ -1,0 +1,196 @@
+.footer {
+  background: linear-gradient(180deg, var(--color-berkeley-navy) 0%, #070D18 100%);
+  padding: 60px 24px 32px;
+  color: var(--color-white);
+  position: relative;
+}
+
+.topBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-cal-blue) 0%, var(--color-cal-gold) 50%, var(--color-primary) 100%);
+}
+
+.content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.top {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logoSection {
+  margin-bottom: 30px;
+}
+
+.logoMark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.calMark {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  letter-spacing: 6px;
+  color: var(--color-cal-gold);
+}
+
+.greekMark {
+  font-family: 'Times New Roman', serif;
+  font-size: 20px;
+  letter-spacing: 8px;
+  color: white;
+}
+
+.tagline {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 2px;
+}
+
+.navLinks {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.navLink {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.8);
+  transition: color var(--transition-fast);
+  text-transform: uppercase;
+}
+
+.navLink:hover {
+  color: var(--color-cal-gold);
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  transition: 
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.socialLink:hover {
+  background: var(--color-cal-gold);
+  color: var(--color-cal-blue);
+  transform: scale(1.1);
+}
+
+.contactInfo {
+  text-align: center;
+}
+
+.orgName {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--color-white);
+}
+
+.address {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+}
+
+.address a {
+  color: var(--color-cal-gold);
+  transition: opacity var(--transition-fast);
+}
+
+.address a:hover {
+  opacity: 0.8;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.copyright {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.affiliations {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.affLink {
+  color: var(--color-cal-gold);
+  transition: opacity var(--transition-fast);
+}
+
+.affLink:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 20px 24px;
+  }
+
+  .navLinks {
+    gap: 20px;
+  }
+
+  .navLink {
+    font-size: 12px;
+  }
+
+  .bottom {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .address {
+    font-size: 12px;
+  }
+
+  .calMark {
+    font-size: 28px;
+  }
+
+  .greekMark {
+    font-size: 16px;
+  }
+}

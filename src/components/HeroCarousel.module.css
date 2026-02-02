@@ -1,0 +1,366 @@
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  background: var(--color-cal-blue);
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 800ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #003262 0%, #0D2140 50%, #003262 100%);
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4);
+}
+
+.placeholderContent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.15;
+}
+
+.placeholderFlag {
+  display: flex;
+  gap: 30px;
+  padding: 50px 80px;
+}
+
+.placeholderFlag span {
+  font-size: 120px;
+  font-weight: 900;
+  color: var(--color-white);
+  font-family: 'Times New Roman', serif;
+}
+
+.placeholderFlag span:nth-child(1) { color: var(--color-primary); }
+.placeholderFlag span:nth-child(2) { color: var(--color-white); }
+.placeholderFlag span:nth-child(3) { color: var(--color-cal-gold); }
+
+/* Hero Overlay */
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 50, 98, 0.75) 0%,
+    rgba(13, 33, 64, 0.85) 100%
+  );
+  z-index: 5;
+}
+
+.heroContent {
+  text-align: center;
+  max-width: 900px;
+  padding: 0 24px;
+  animation: fadeInUp 1s ease-out;
+}
+
+.preHeadline {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  letter-spacing: 8px;
+  color: var(--color-cal-gold);
+  padding: 10px 28px;
+  border: 2px solid var(--color-cal-gold);
+  margin-bottom: 28px;
+}
+
+.mainHeadline {
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.highlight {
+  color: var(--color-cal-gold);
+  font-style: italic;
+}
+
+.tagline {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 1px;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+.heroCtas {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.primaryCta {
+  padding: 18px 44px;
+  background: var(--color-primary);
+  color: white;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  letter-spacing: 3px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(227, 24, 55, 0.4);
+}
+
+.primaryCta:hover {
+  background: var(--color-cal-gold);
+  color: var(--color-cal-blue);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(253, 181, 21, 0.5);
+}
+
+.secondaryCta {
+  padding: 18px 44px;
+  background: transparent;
+  color: white;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  letter-spacing: 3px;
+  border: 2px solid white;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.secondaryCta:hover {
+  background: white;
+  color: var(--color-cal-blue);
+  transform: translateY(-3px);
+}
+
+/* Achievement Strip */
+.achievementStrip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  padding: 24px 20px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 2px;
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.achievementIcon {
+  width: 22px;
+  height: 22px;
+  color: var(--color-cal-gold);
+}
+
+/* Navigation Buttons */
+.navBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--color-cal-blue);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity var(--transition-normal), background var(--transition-fast), transform var(--transition-fast);
+  z-index: 10;
+}
+
+.carousel:hover .navBtn {
+  opacity: 1;
+}
+
+.navBtn:hover {
+  background: var(--color-cal-gold);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prevBtn {
+  left: 24px;
+}
+
+.nextBtn {
+  right: 24px;
+}
+
+/* Dots */
+.dots {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: 2px solid var(--color-white);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.dot:hover {
+  transform: scale(1.3);
+}
+
+.dotActive {
+  background: var(--color-cal-gold);
+  border-color: var(--color-cal-gold);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .carousel {
+    height: 550px;
+  }
+
+  .mainHeadline {
+    font-size: 48px;
+  }
+
+  .tagline {
+    font-size: 16px;
+  }
+
+  .achievementStrip {
+    gap: 30px;
+    padding: 16px 12px;
+  }
+
+  .achievement {
+    font-size: 11px;
+    gap: 8px;
+  }
+
+  .achievementIcon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .carousel {
+    height: 500px;
+  }
+
+  .preHeadline {
+    font-size: 12px;
+    letter-spacing: 4px;
+    padding: 8px 16px;
+  }
+
+  .mainHeadline {
+    font-size: 36px;
+  }
+
+  .tagline {
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .heroCtas {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .primaryCta,
+  .secondaryCta {
+    padding: 14px 32px;
+    font-size: 14px;
+  }
+
+  .navBtn {
+    width: 44px;
+    height: 44px;
+    opacity: 1;
+  }
+
+  .prevBtn {
+    left: 12px;
+  }
+
+  .nextBtn {
+    right: 12px;
+  }
+
+  .achievementStrip {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .dots {
+    bottom: 180px;
+  }
+
+  .placeholderFlag span {
+    font-size: 60px;
+  }
+
+  .placeholderFlag {
+    gap: 15px;
+    padding: 30px 40px;
+  }
+}

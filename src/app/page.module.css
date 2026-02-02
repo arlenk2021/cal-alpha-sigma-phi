@@ -1,0 +1,25 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+}
+
+.main {
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* Desktop - show sidebar and content side by side */
+@media (min-width: 1025px) {
+  .main {
+    margin-left: var(--sidebar-width);
+  }
+}
+
+/* Mobile/Tablet - full width content with mobile menu */
+@media (max-width: 1024px) {
+  .main {
+    margin-left: 0;
+    padding-top: 70px; /* Space for mobile menu button */
+  }
+}
+
