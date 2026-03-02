@@ -1,27 +1,27 @@
 import styles from "./PartnersSection.module.css";
 
 const partners = [
-  { name: "RAINN", logo: "RAINN" },
-  { name: "Active Minds", logo: "active minds" },
-  { name: "Hazing Prevention Network", logo: "hazing prevention" },
-  { name: "Shatterproof", logo: "Shatterproof" },
-  { name: "NIC", logo: "NIC" },
+  { name: "RAINN", description: "Sexual Assault Support" },
+  { name: "Active Minds", description: "Mental Health Advocacy" },
+  { name: "Berkeley Food Pantry", description: "Local Food Security" },
+  { name: "NIC", description: "Greek Standards" },
 ];
 
 export default function PartnersSection() {
   return (
-    <section className={styles.section}>
-      <h2 className={styles.title}>OUR PHILANTHROPIC PARTNERS</h2>
+    <section className={styles.section} aria-labelledby="partners-title">
+      <span className={styles.label}>Community Partners</span>
+      <h2 id="partners-title" className={styles.title}>
+        Organizations We Support
+      </h2>
       <div className={styles.partners}>
         {partners.map((partner) => (
           <div key={partner.name} className={styles.partner}>
-            <div className={styles.logoPlaceholder}>
-              <span>{partner.logo}</span>
-            </div>
+            <span className={styles.partnerName}>{partner.name}</span>
+            <span className={styles.partnerDesc}>{partner.description}</span>
           </div>
         ))}
       </div>
     </section>
   );
 }
-

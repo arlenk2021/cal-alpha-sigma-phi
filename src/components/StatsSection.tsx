@@ -1,35 +1,31 @@
 import styles from "./StatsSection.module.css";
 
 const stats = [
-  { number: "110+", label: "Active Brothers", accent: false },
-  { number: "#1", label: "Campus GPA", accent: true },
-  { number: "1913", label: "Year Founded", accent: false },
-  { number: "50K+", label: "Service Hours", accent: true },
-  { number: "15", label: "Campus Leaders", accent: false },
-  { number: "$25K", label: "Raised Annually", accent: true },
-  { number: "98%", label: "Job Placement", accent: false },
-  { number: "3", label: "National Awards", accent: true },
+  { value: "111", label: "Years on Campus", emphasis: true },
+  { value: "110+", label: "Active Brothers", emphasis: false },
+  { value: "2,400+", label: "Living Alumni", emphasis: false },
+  { value: "3.4", label: "Chapter GPA", emphasis: true },
 ];
 
 export default function StatsSection() {
   return (
-    <section className={styles.section}>
-      <div className={styles.backgroundPattern} />
-      <div className={styles.header}>
-        <span className={styles.headerText}>Cal Alpha Sig</span>
-        <span className={styles.headerAccent}>BY THE NUMBERS</span>
-      </div>
-      <div className={styles.grid}>
-        {stats.map((stat, index) => (
-          <div
-            key={stat.label}
-            className={`${styles.stat} ${stat.accent ? styles.statAccent : ""}`}
-            style={{ animationDelay: `${index * 100}ms` }}
-          >
-            <span className={styles.number}>{stat.number}</span>
-            <span className={styles.label}>{stat.label}</span>
-          </div>
-        ))}
+    <section className={styles.section} aria-label="Chapter statistics">
+      <div className={styles.container}>
+        <div className={styles.grid}>
+          {stats.map((stat, index) => (
+            <div
+              key={stat.label}
+              className={`${styles.stat} ${stat.emphasis ? styles.emphasis : ""}`}
+              style={{ animationDelay: `${index * 80}ms` }}
+            >
+              <span className={styles.value}>{stat.value}</span>
+              <span className={styles.label}>{stat.label}</span>
+            </div>
+          ))}
+        </div>
+        <p className={styles.footnote}>
+          Data as of Fall 2025. Alumni count includes initiated members since 1913.
+        </p>
       </div>
     </section>
   );

@@ -1,32 +1,36 @@
 import { Phone } from "lucide-react";
 import styles from "./HotlinesSection.module.css";
 
-const hotlines = [
+const resources = [
   {
-    name: "National Sexual Assault Hotline",
+    name: "Sexual Assault Hotline",
     number: "800-656-4673",
-    tel: "+1800-656-4673",
+    tel: "+18006564673",
+    org: "RAINN",
   },
   {
-    name: "Suicide Prevention Lifeline",
-    number: "800-273-TALK",
-    tel: "+1800-273-8255",
+    name: "Crisis Lifeline",
+    number: "988",
+    tel: "988",
+    org: "National",
   },
 ];
 
 export default function HotlinesSection() {
   return (
-    <section className={styles.section}>
-      <div className={styles.buttons}>
-        {hotlines.map((hotline) => (
+    <section className={styles.section} aria-label="Crisis resources">
+      <span className={styles.label}>Resources</span>
+      <div className={styles.resources}>
+        {resources.map((resource) => (
           <a
-            key={hotline.name}
-            href={`tel:${hotline.tel}`}
-            className={styles.hotlineBtn}
+            key={resource.name}
+            href={`tel:${resource.tel}`}
+            className={styles.resource}
           >
             <Phone size={16} className={styles.icon} />
-            <span>
-              {hotline.name} ({hotline.number})
+            <span className={styles.info}>
+              <span className={styles.name}>{resource.name}</span>
+              <span className={styles.number}>{resource.number}</span>
             </span>
           </a>
         ))}
@@ -34,4 +38,3 @@ export default function HotlinesSection() {
     </section>
   );
 }
-

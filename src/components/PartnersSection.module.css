@@ -1,65 +1,86 @@
 .section {
-  padding: 60px 24px;
-  background: var(--color-white);
+  padding: 64px 24px;
+  background: var(--parchment);
   text-align: center;
 }
 
+.label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
 .title {
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 4px;
-  color: var(--color-charcoal);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ink);
   margin-bottom: 40px;
 }
 
 .partners {
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 40px;
+  align-items: stretch;
+  gap: 24px;
   flex-wrap: wrap;
-  max-width: 900px;
+  max-width: 800px;
   margin: 0 auto;
 }
 
 .partner {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  padding: 24px 28px;
+  background: var(--cream);
+  border: 1px solid var(--stone);
+  min-width: 160px;
+  transition: all 0.25s var(--ease-out);
 }
 
-.logoPlaceholder {
-  padding: 16px 24px;
-  background: var(--color-light-gray);
-  border-radius: 4px;
-  min-width: 120px;
+.partner:hover {
+  border-color: var(--cal-gold);
+  transform: translateY(-2px);
 }
 
-.logoPlaceholder span {
-  font-family: var(--font-heading);
+.partnerName {
+  font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;
-  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  color: var(--berkeley-blue);
+  margin-bottom: 4px;
 }
 
-@media (max-width: 768px) {
+.partnerDesc {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 600px) {
   .section {
-    padding: 40px 20px;
+    padding: 48px 20px;
   }
 
   .partners {
-    gap: 20px;
+    gap: 16px;
   }
 
-  .logoPlaceholder {
-    padding: 12px 16px;
-    min-width: 100px;
+  .partner {
+    padding: 20px 24px;
+    min-width: 140px;
   }
 
-  .logoPlaceholder span {
-    font-size: 11px;
+  .partnerName {
+    font-size: 12px;
   }
 }
-

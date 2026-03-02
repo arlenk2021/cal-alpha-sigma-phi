@@ -6,20 +6,20 @@
 .main {
   flex: 1;
   min-height: 100vh;
+  background: var(--cream);
 }
 
-/* Desktop - show sidebar and content side by side */
+/* Desktop - sidebar visible */
 @media (min-width: 1025px) {
   .main {
     margin-left: var(--sidebar-width);
   }
 }
 
-/* Mobile/Tablet - full width content with mobile menu */
+/* Mobile/Tablet - full width with mobile nav */
 @media (max-width: 1024px) {
   .main {
     margin-left: 0;
-    padding-top: 70px; /* Space for mobile menu button */
+    padding-top: 60px;
   }
 }
-

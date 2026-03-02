@@ -4,11 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ChevronRight,
-  User,
   Facebook,
   Instagram,
   Linkedin,
-  Youtube,
   Menu,
   X,
 } from "lucide-react";
@@ -23,7 +21,7 @@ interface NavItem {
 const navigationItems: NavItem[] = [
   { label: "Home", href: "/" },
   {
-    label: "ABOUT US",
+    label: "About",
     children: [
       { label: "Our Chapter", href: "/about" },
       { label: "History", href: "/history" },
@@ -32,15 +30,15 @@ const navigationItems: NavItem[] = [
     ],
   },
   {
-    label: "RUSH",
+    label: "Rush",
     children: [
-      { label: "Rush Calendar", href: "/rush" },
+      { label: "Rush Schedule", href: "/rush" },
       { label: "FAQ", href: "/rush-faq" },
-      { label: "Apply Now", href: "/apply" },
+      { label: "Apply", href: "/apply" },
     ],
   },
   {
-    label: "BROTHERHOOD",
+    label: "Brotherhood",
     children: [
       { label: "Events", href: "/events" },
       { label: "Philanthropy", href: "/philanthropy" },
@@ -50,10 +48,10 @@ const navigationItems: NavItem[] = [
   },
   { label: "Contact", href: "/contact" },
   {
-    label: "NATIONAL",
+    label: "National",
     children: [
       { label: "Alpha Sigma Phi HQ", href: "https://alphasigmaphi.org" },
-      { label: "myAlphaSig Portal", href: "http://portal.alphasig.org/" },
+      { label: "Member Portal", href: "http://portal.alphasig.org/" },
       { label: "Official Store", href: "https://alphasigstore.com" },
     ],
   },
@@ -63,15 +61,7 @@ const socialLinks = [
   { icon: Facebook, href: "https://www.facebook.com/CalAlphaSig", label: "Facebook" },
   { icon: Instagram, href: "https://www.instagram.com/calalphasig", label: "Instagram" },
   { icon: Linkedin, href: "https://www.linkedin.com/company/cal-alpha-sigma-phi", label: "LinkedIn" },
-  { icon: Youtube, href: "https://www.youtube.com/@calalphasig", label: "YouTube" },
 ];
-
-// Custom X (Twitter) icon
-const XIcon = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-  </svg>
-);
 
 export default function Sidebar() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -85,53 +75,52 @@ export default function Sidebar() {
     <>
       {/* Mobile Menu Button */}
       <button
-        className={styles.mobileMenuBtn}
+        className={styles.mobileBtn}
         onClick={() => setMobileOpen(!mobileOpen)}
-        aria-label="Toggle menu"
+        aria-label="Toggle navigation menu"
+        aria-expanded={mobileOpen}
       >
-        {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+        {mobileOpen ? <X size={22} /> : <Menu size={22} />}
       </button>
 
       {/* Overlay */}
       <div
-        className={`${styles.overlay} ${mobileOpen ? styles.overlayOpen : ""}`}
+        className={`${styles.overlay} ${mobileOpen ? styles.overlayVisible : ""}`}
         onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
       />
 
       {/* Sidebar */}
-      <nav className={`${styles.sidebar} ${mobileOpen ? styles.open : ""}`}>
+      <nav
+        className={`${styles.sidebar} ${mobileOpen ? styles.sidebarOpen : ""}`}
+        aria-label="Main navigation"
+      >
         {/* Logo */}
-        <div className={styles.logoContainer}>
-          <Link href="/" className={styles.logo}>
-            <CalAlphaSigLogo />
+        <div className={styles.logo}>
+          <Link href="/" className={styles.logoLink} onClick={() => setMobileOpen(false)}>
+            <CalLogo />
           </Link>
-          <div className={styles.logoTagline}>UC BERKELEY</div>
+          <span className={styles.logoText}>UC Berkeley</span>
         </div>
 
-        {/* Navigation Links */}
-        <ul className={styles.navList}>
+        {/* Navigation */}
+        <ul className={styles.nav}>
           {navigationItems.map((item) => (
             <li key={item.label} className={styles.navItem}>
               {item.children ? (
                 <>
                   <button
-                    className={`${styles.navLink} ${styles.hasDropdown}`}
+                    className={styles.navBtn}
                     onClick={() => toggleDropdown(item.label)}
                     aria-expanded={openDropdown === item.label}
                   >
                     <span>{item.label}</span>
                     <ChevronRight
                       size={14}
-                      className={`${styles.chevron} ${
-                        openDropdown === item.label ? styles.chevronOpen : ""
-                      }`}
+                      className={`${styles.chevron} ${openDropdown === item.label ? styles.chevronOpen : ""}`}
                     />
                   </button>
-                  <ul
-                    className={`${styles.dropdown} ${
-                      openDropdown === item.label ? styles.dropdownOpen : ""
-                    }`}
-                  >
+                  <ul className={`${styles.dropdown} ${openDropdown === item.label ? styles.dropdownOpen : ""}`}>
                     {item.children.map((child) => (
                       <li key={child.label}>
                         <Link
@@ -148,9 +137,7 @@ export default function Sidebar() {
               ) : (
                 <Link
                   href={item.href || "/"}
-                  className={`${styles.navLink} ${
-                    item.label === "Home" ? styles.active : ""
-                  }`}
+                  className={styles.navLink}
                   onClick={() => setMobileOpen(false)}
                 >
                   {item.label}
@@ -160,121 +147,79 @@ export default function Sidebar() {
           ))}
         </ul>
 
-        {/* Rush CTA in Sidebar */}
-        <Link href="/rush" className={styles.sidebarCta}>
-          <span className={styles.ctaIcon}>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-              <path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/>
-            </svg>
-          </span>
-          RUSH NOW
+        {/* Rush CTA */}
+        <Link href="/rush" className={styles.rushBtn} onClick={() => setMobileOpen(false)}>
+          Rush Alpha Sig
         </Link>
 
-        {/* User & Socials */}
-        <div className={styles.bottomSection}>
-          <button className={styles.userBtn} aria-label="User account">
-            <User size={20} />
-          </button>
-
-          <div className={styles.socials}>
-            {socialLinks.map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialLink}
-                aria-label={label}
-              >
-                <Icon size={18} />
-              </a>
-            ))}
+        {/* Social Links */}
+        <div className={styles.socials}>
+          {socialLinks.map(({ icon: Icon, href, label }) => (
             <a
-              href="https://www.x.com/calalphasig"
+              key={label}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.socialLink}
-              aria-label="X (Twitter)"
+              aria-label={label}
             >
-              <XIcon />
+              <Icon size={18} />
             </a>
-          </div>
+          ))}
         </div>
       </nav>
     </>
   );
 }
 
-// Cal Alpha Sigma Phi Logo SVG Component
-function CalAlphaSigLogo() {
+function CalLogo() {
   return (
-    <svg
-      viewBox="0 0 200 180"
-      className={styles.logoSvg}
-      aria-label="Cal Alpha Sigma Phi"
-    >
-      {/* Shield background */}
-      <defs>
-        <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#003262" />
-          <stop offset="100%" stopColor="#0D2140" />
-        </linearGradient>
-        <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FDB515" />
-          <stop offset="100%" stopColor="#C4A23D" />
-        </linearGradient>
-      </defs>
-
-      {/* Outer shield */}
+    <svg viewBox="0 0 120 140" className={styles.logoSvg} aria-label="Cal Alpha Sigma Phi">
+      {/* Shield */}
       <path
-        d="M100 5 L185 25 Q195 28 195 38 L195 100 Q195 145 100 175 Q5 145 5 100 L5 38 Q5 28 15 25 Z"
-        fill="url(#goldGradient)"
+        d="M60 5 L110 20 Q115 22 115 28 L115 75 Q115 110 60 135 Q5 110 5 75 L5 28 Q5 22 10 20 Z"
+        fill="#FDB515"
       />
-      
-      {/* Inner shield */}
       <path
-        d="M100 15 L175 32 Q182 34 182 42 L182 95 Q182 135 100 162 Q18 135 18 95 L18 42 Q18 34 25 32 Z"
-        fill="url(#shieldGradient)"
+        d="M60 12 L105 25 Q108 26 108 31 L108 72 Q108 102 60 125 Q12 102 12 72 L12 31 Q12 26 15 25 Z"
+        fill="#003262"
       />
-
-      {/* CAL text */}
+      {/* CAL */}
       <text
-        x="100"
-        y="65"
+        x="60"
+        y="58"
         fill="#FDB515"
-        fontSize="40"
-        fontFamily="Arial Black, sans-serif"
-        fontWeight="900"
-        textAnchor="middle"
-        letterSpacing="4"
-      >
-        CAL
-      </text>
-
-      {/* Greek letters ΑΣΦ */}
-      <text
-        x="100"
-        y="110"
-        fill="#FFFFFF"
-        fontSize="36"
-        fontFamily="Times New Roman, serif"
-        fontWeight="700"
-        textAnchor="middle"
-        letterSpacing="6"
-      >
-        ΑΣΦ
-      </text>
-
-      {/* Est. 1913 */}
-      <text
-        x="100"
-        y="145"
-        fill="#FDB515"
-        fontSize="14"
-        fontFamily="Arial, sans-serif"
+        fontSize="30"
+        fontFamily="Oswald, sans-serif"
         fontWeight="600"
         textAnchor="middle"
         letterSpacing="3"
+      >
+        CAL
+      </text>
+      {/* Greek */}
+      <text
+        x="60"
+        y="90"
+        fill="#FAF8F5"
+        fontSize="26"
+        fontFamily="Georgia, serif"
+        fontWeight="400"
+        textAnchor="middle"
+        letterSpacing="5"
+      >
+        ΑΣΦ
+      </text>
+      {/* Year */}
+      <text
+        x="60"
+        y="115"
+        fill="#FDB515"
+        fontSize="11"
+        fontFamily="Archivo, sans-serif"
+        fontWeight="600"
+        textAnchor="middle"
+        letterSpacing="2"
       >
         EST. 1913
       </text>

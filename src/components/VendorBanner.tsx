@@ -5,17 +5,18 @@ export default function VendorBanner() {
   return (
     <section className={styles.section}>
       <div className={styles.content}>
-        <h4 className={styles.title}>FIND LICENSED VENDORS AT FINDGREEK.COM</h4>
+        <span className={styles.text}>
+          Looking for licensed Alpha Sigma Phi merchandise?
+        </span>
         <Link
           href="https://findgreek.com/alphasigmaphi"
           target="_blank"
           rel="noopener noreferrer"
-          className={styles.button}
+          className={styles.link}
         >
-          CLICK HERE
+          Visit FindGreek.com →
         </Link>
       </div>
     </section>
   );
 }
-
